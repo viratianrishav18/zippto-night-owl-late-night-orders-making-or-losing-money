@@ -1,0 +1,12 @@
+-- Reusable DuckDB analytical mart views (canonical metric definitions)
+-- Built automatically by src/transformations/build_duckdb.py
+
+-- Primary fact table: fact_orders (cleaned, deduplicated, non-test DELIVERED orders)
+-- Fixed night store cost table: fact_store_operating_costs (896 store-nights = 16 stores x 56 post-launch nights)
+-- Revenue formula (per cost_sheet.json):
+--   net_revenue = 0.22 * (gmv - discount) + delivery_fee
+-- Contribution margin formula:
+--   contribution_margin = net_revenue - rider_cost_inr - packaging_cost_inr - night_store_cost_allocated_inr
+-- Sensitivity columns:
+--   contribution_margin_refund_adj: 0.22 * (gmv - refund_amount - discount) + delivery_fee - costs
+--   contribution_margin_full_refund: 0.22 * (gmv - discount) + delivery_fee - refund_amount - costs

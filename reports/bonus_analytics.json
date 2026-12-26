@@ -1,0 +1,101 @@
+{
+  "night_vs_non_night_behavior": [
+    {
+      "night_user_flag": "Night User",
+      "customers": 8968,
+      "avg_pre_day_orders": 3.454,
+      "avg_post_day_orders": 3.439,
+      "avg_post_night_orders": 3.272,
+      "avg_post_day_gmv": 1976.545,
+      "avg_post_day_cm": 333.882,
+      "avg_post_night_cm": -70.419,
+      "pct_active_day_post": 86.307,
+      "day_orders_delta_pre_to_post": -0.015
+    },
+    {
+      "night_user_flag": "Non-Night User",
+      "customers": 33032,
+      "avg_pre_day_orders": 3.399,
+      "avg_post_day_orders": 3.437,
+      "avg_post_night_orders": 0.0,
+      "avg_post_day_gmv": 1978.021,
+      "avg_post_day_cm": 334.102,
+      "avg_post_night_cm": 0.0,
+      "pct_active_day_post": 86.619,
+      "day_orders_delta_pre_to_post": 0.038
+    }
+  ],
+  "four_segments": [
+    {
+      "segment": "Day-Only",
+      "customers": 28612,
+      "avg_pre_day_orders": 3.73,
+      "avg_post_day_orders": 3.97,
+      "avg_post_night_orders": 0.0,
+      "total_post_gmv": 65337998.5,
+      "total_post_night_gmv": 0.0
+    },
+    {
+      "segment": "Inactive Post-Launch",
+      "customers": 4420,
+      "avg_pre_day_orders": 1.25,
+      "avg_post_day_orders": 0.0,
+      "avg_post_night_orders": 0.0,
+      "total_post_gmv": 0.0,
+      "total_post_night_gmv": 0.0
+    },
+    {
+      "segment": "Night-Only",
+      "customers": 1228,
+      "avg_pre_day_orders": 1.22,
+      "avg_post_day_orders": 0.0,
+      "avg_post_night_orders": 3.27,
+      "total_post_gmv": 0.0,
+      "total_post_night_gmv": 1891266.02
+    },
+    {
+      "segment": "Omni (Night + Day)",
+      "customers": 7740,
+      "avg_pre_day_orders": 3.81,
+      "avg_post_day_orders": 3.98,
+      "avg_post_night_orders": 3.27,
+      "total_post_gmv": 17725652.68,
+      "total_post_night_gmv": 12048888.24
+    }
+  ],
+  "forecast_validation": {
+    "train_days": 42,
+    "validation_days": 14,
+    "best_model": "Holt-Winters (Damped Add., s=7)",
+    "models": [
+      {
+        "model": "Holt-Winters (Damped Add., s=7)",
+        "mae": 15.49,
+        "rmse": 20.27,
+        "mape_pct": 3.12
+      },
+      {
+        "model": "14-Day Moving Average",
+        "mae": 14.5,
+        "rmse": 22.13,
+        "mape_pct": 2.94
+      },
+      {
+        "model": "Trend + DOW OLS",
+        "mae": 23.6,
+        "rmse": 26.7,
+        "mape_pct": 4.61
+      },
+      {
+        "model": "Seasonal Naive (DOW t-7)",
+        "mae": 19.36,
+        "rmse": 27.33,
+        "mape_pct": 3.91
+      }
+    ],
+    "forecast_horizon_days": 28,
+    "forecast_total_28d_orders": 14157.0,
+    "forecast_avg_daily_orders": 505.6,
+    "actual_last_14d_avg": 507.5
+  }
+}
