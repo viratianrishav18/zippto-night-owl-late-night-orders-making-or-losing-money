@@ -57,7 +57,19 @@ def render_sidebar() -> tuple[str, FilterState]:
     with st.sidebar:
         st.markdown(
             '<div class="brand-box"><div class="brand-mark" aria-hidden="true">'
-            '<span class="brand-orbit"></span><span class="brand-moon">◐</span></div><div>'
+            '<svg class="brand-logo" viewBox="0 0 48 48" focusable="false">'
+            '<defs><linearGradient id="brand-planet" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">'
+            '<stop stop-color="#67E8F9"/><stop offset="0.52" stop-color="#818CF8"/><stop offset="1" stop-color="#F472B6"/>'
+            '</linearGradient><radialGradient id="brand-halo"><stop stop-color="#A78BFA" stop-opacity="0.42"/>'
+            '<stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient></defs>'
+            '<circle class="logo-halo" cx="24" cy="24" r="22" fill="url(#brand-halo)"/>'
+            '<ellipse class="logo-orbit orbit-a" cx="24" cy="24" rx="20" ry="9" transform="rotate(-28 24 24)"/>'
+            '<ellipse class="logo-orbit orbit-b" cx="24" cy="24" rx="15" ry="20" transform="rotate(34 24 24)"/>'
+            '<g class="logo-satellite-path"><circle class="logo-satellite" cx="43" cy="24" r="2.8"/></g>'
+            '<circle class="logo-planet" cx="24" cy="24" r="9.2" fill="url(#brand-planet)"/>'
+            '<circle class="logo-crescent" cx="28.4" cy="19.7" r="7.3"/>'
+            '<path class="logo-sparkle" d="M9 10.6l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z"/>'
+            '</svg></div><div>'
             '<p class="brand-name">Zippto <span>Night Owl Studio</span></p>'
             '<p class="brand-tag">Delivery intelligence · 4 cities</p></div></div>',
             unsafe_allow_html=True,
