@@ -56,8 +56,9 @@ def render_sidebar() -> tuple[str, FilterState]:
 
     with st.sidebar:
         st.markdown(
-            '<div class="brand-box"><p class="brand-name">Zippto · Night Owl</p>'
-            '<p class="brand-tag">Delivery Experiment & Unit Economics</p></div>',
+            '<div class="brand-box"><div class="brand-mark">🌙</div><div>'
+            '<p class="brand-name">Zippto · Night Owl</p>'
+            '<p class="brand-tag">Delivery Experiment & Unit Economics</p></div></div>',
             unsafe_allow_html=True,
         )
 

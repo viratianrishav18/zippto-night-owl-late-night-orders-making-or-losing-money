@@ -18,9 +18,9 @@ PROCESSED_DIR = ROOT / "data" / "processed"
 REPORTS_DIR = ROOT / "reports"
 
 PALETTE = {
-    "night": "#1E3A8A",
+    "night": "#1D4ED8",
     "night_light": "#60A5FA",
-    "day": "#0D9488",
+    "day": "#0F766E",
     "day_light": "#5EEAD4",
     "pos": "#059669",
     "neg": "#DC2626",
@@ -51,13 +51,9 @@ class FilterState:
     exp_group: str  # "All", "free_delivery", "control"
 
 
-@st.cache_resource
-def get_db_connection() -> duckdb.DuckDBPyConnection:
-    return duckdb.connect(str(DB_PATH), read_only=True)
-
-
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=128, show_spinner=False)
 def query_df(sql: str) -> pd.DataFrame:
+    """Cache read-only query results and cap memory across changing filter states."""
     con = duckdb.connect(str(DB_PATH), read_only=True)
     try:
         return con.execute(sql).df()
@@ -65,23 +61,23 @@ def query_df(sql: str) -> pd.DataFrame:
         con.close()
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=16, show_spinner=False)
 def load_json_report(filename: str) -> dict[str, Any] | list[Any]:
     path = REPORTS_DIR / filename
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=1, show_spinner=False)
 def load_audit() -> dict[str, Any]:
     return json.loads((PROCESSED_DIR / "cleaning_audit.json").read_text(encoding="utf-8"))
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=8, show_spinner=False)
 def load_parquet(filename: str) -> pd.DataFrame:
     return pd.read_parquet(PROCESSED_DIR / filename)
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=1, show_spinner=False)
 def get_filter_options() -> dict[str, Any]:
     con = duckdb.connect(str(DB_PATH), read_only=True)
     try:
@@ -89,6 +85,7 @@ def get_filter_options() -> dict[str, Any]:
         min_d, max_d = con.execute("SELECT MIN(order_date), MAX(order_date) FROM fact_orders").fetchone()
         hour_bands = [
             "00:00-03:59 (Night)",
+            "04:00-05:59 (Early)",
             "06:00-11:59 (Morning)",
             "12:00-17:59 (Afternoon)",
             "18:00-21:59 (Evening)",
@@ -160,11 +157,12 @@ def page_header(title: str, subtitle: str, f: FilterState | None = None) -> None
     if f is not None:
         city_txt = "All 4 cities" if len(f.cities) == 4 else (f"{len(f.cities)} cities" if f.cities else "No city")
         pill = (
-            f'<span class="filter-pill">{city_txt} · {f.date_start} → {f.date_end} · '
+            f'<span class="filter-pill"><span class="filter-pill-dot"></span>{city_txt} · {f.date_start} → {f.date_end} · '
             f'W{f.week_min}–W{f.week_max} · {f.period} · {f.exp_group}</span>'
         )
     st.markdown(
-        f'<div class="page-header"><div><h1 class="page-title">{title}</h1><p class="page-subtitle">{subtitle}</p></div>{pill}</div>',
+        f'<div class="page-header"><div><p class="page-eyebrow"><span class="eyebrow-dot"></span>Zippto · Decision Intelligence</p>'
+        f'<h1 class="page-title">{title}</h1><p class="page-subtitle">{subtitle}</p></div>{pill}</div>',
         unsafe_allow_html=True,
     )
 
@@ -175,11 +173,13 @@ def style_plotly(fig: go.Figure, height: int = 340, legend_top: bool = True) -> 
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
-        font=dict(family="Inter, sans-serif", size=12, color="#334155"),
+        colorway=[PALETTE["night"], PALETTE["day"], PALETTE["night_light"], PALETTE["day_light"], PALETTE["warn"], PALETTE["pos"], PALETTE["neg"]],
+        font=dict(family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=12, color="#334155"),
         margin=dict(l=40, r=20, t=42 if legend_top else 24, b=40),
         xaxis=dict(gridcolor="#F1F5F9", linecolor="#E2E8F0", zeroline=False),
         yaxis=dict(gridcolor="#F1F5F9", linecolor="#E2E8F0", zerolinecolor="#CBD5E1"),
-        hoverlabel=dict(bgcolor="#0F172A", font_color="#FFFFFF", bordercolor="#0F172A"),
+        hoverlabel=dict(bgcolor="#172033", font_color="#FFFFFF", bordercolor="#172033"),
+        transition=dict(duration=360, easing="cubic-in-out"),
     )
     if legend_top:
         fig.update_layout(

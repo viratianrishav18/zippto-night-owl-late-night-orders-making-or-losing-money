@@ -1,114 +1,247 @@
-/* Zippto Night Owl Analytics — Enterprise Design System */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
+/* Zippto Night Owl Analytics — clear, responsive design system */
 :root {
-    --bg: #F8FAFC;
+    color-scheme: light;
+    --bg: #F4F7FB;
     --surface: #FFFFFF;
-    --surface-muted: #F1F5F9;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --text-muted: #475569;
-    --text-subtle: #64748B;
-    --night: #1E3A8A;
-    --night-soft: #EFF6FF;
-    --day: #0D9488;
-    --day-soft: #F0FDFA;
-    --pos: #059669;
-    --pos-soft: #ECFDF5;
-    --neg: #DC2626;
-    --neg-soft: #FEF2F2;
-    --warn: #D97706;
-    --warn-soft: #FFFBEB;
+    --surface-muted: #F8FAFC;
+    --border: #DCE4EF;
+    --text: #172033;
+    --text-muted: #526176;
+    --text-subtle: #68778C;
+    --night: #1D4ED8;
+    --night-soft: #EEF4FF;
+    --day: #0F766E;
+    --day-soft: #EAF8F5;
+    --pos: #047857;
+    --pos-soft: #EAF7F0;
+    --neg: #B42318;
+    --neg-soft: #FFF1EF;
+    --warn: #A15C07;
+    --warn-soft: #FFF7E8;
+    --shadow-sm: 0 1px 2px rgba(18, 35, 58, 0.05);
+    --shadow-card: 0 8px 24px rgba(18, 35, 58, 0.055);
+    --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 html, body, [class*="css"] {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--text);
 }
 
 .stApp {
-    background-color: var(--bg);
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 84% 0%, rgba(219, 234, 254, 0.46), transparent 31rem),
+        var(--bg);
 }
 
 .main .block-container {
-    padding-top: 1.4rem;
-    padding-bottom: 2.5rem;
-    max-width: 1380px;
+    max-width: 1480px;
+    padding: 1.7rem 2rem 3rem;
 }
 
-/* Sidebar refinement */
+/* Sidebar and navigation */
 section[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBFCFE 100%);
     border-right: 1px solid var(--border);
 }
 
 section[data-testid="stSidebar"] .block-container {
-    padding-top: 1.1rem;
+    padding: 1.15rem 1rem 1.5rem;
 }
 
-/* Page header */
+.brand-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0 1rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: 0 0 auto;
+    border: 1px solid #C7D8FF;
+    border-radius: 0.85rem;
+    background: linear-gradient(145deg, #EEF4FF, #E9F7F5);
+    font-size: 1.2rem;
+}
+
+.brand-name {
+    margin: 0;
+    color: #183B72;
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.brand-tag {
+    margin: 0.13rem 0 0;
+    color: var(--text-subtle);
+    font-size: 0.71rem;
+    line-height: 1.35;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] > div[role="radiogroup"] {
+    gap: 0.18rem;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    min-height: 2.45rem;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid transparent;
+    border-radius: 0.7rem;
+    color: var(--text-muted);
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #F3F6FA;
+    color: var(--text);
+    transform: translateX(2px);
+}
+
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    border-color: #D8E5FF;
+    background: var(--night-soft);
+    color: #1746A2;
+    font-weight: 650;
+}
+
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: var(--text-subtle);
+}
+
+section[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    border-color: var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+}
+
+/* Page title and active-filter summary */
 .page-header {
     display: flex;
-    justify-content: space-between;
     align-items: flex-end;
-    padding-bottom: 0.9rem;
-    margin-bottom: 1.1rem;
-    border-bottom: 1px solid var(--border);
-    gap: 1rem;
+    justify-content: space-between;
+    gap: 1.1rem;
     flex-wrap: wrap;
+    padding: 0.15rem 0 1.15rem;
+    margin: 0 0 1.15rem;
+    border-bottom: 1px solid var(--border);
+    animation: surface-enter 380ms var(--ease-out) both;
+}
+
+.page-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    margin: 0 0 0.42rem;
+    color: var(--day);
+    font-size: 0.66rem;
+    font-weight: 750;
+    letter-spacing: 0.105em;
+    text-transform: uppercase;
+}
+
+.eyebrow-dot,
+.filter-pill-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--day);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.11);
 }
 
 .page-title {
-    font-size: 1.55rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--text);
     margin: 0;
-    line-height: 1.2;
+    color: var(--text);
+    font-size: clamp(1.55rem, 2vw, 1.9rem);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1.14;
 }
 
 .page-subtitle {
-    font-size: 0.88rem;
+    margin: 0.38rem 0 0;
     color: var(--text-muted);
-    margin: 0.25rem 0 0 0;
+    font-size: 0.91rem;
+    line-height: 1.5;
 }
 
 .filter-pill {
-    display: inline-block;
-    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.42rem 0.7rem;
     border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 0.74rem;
-    font-weight: 500;
-    padding: 0.3rem 0.65rem;
     border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 570;
+    line-height: 1.35;
+}
+
+.filter-pill-dot {
+    width: 0.36rem;
+    height: 0.36rem;
+    flex: 0 0 auto;
 }
 
 /* KPI cards */
 .kpi-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.95rem 1.05rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    position: relative;
+    min-height: 7.1rem;
     height: 100%;
+    overflow: hidden;
+    padding: 1rem 1.05rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 0.95rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms var(--ease-out);
+    animation: surface-enter 430ms var(--ease-out) both;
+}
+
+.kpi-card::before {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    width: 2rem;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, var(--night), var(--day));
+    content: "";
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: #C8D5E5;
+    box-shadow: var(--shadow-card);
 }
 
 .kpi-label {
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    margin-bottom: 0.43rem;
     color: var(--text-subtle);
-    margin-bottom: 0.35rem;
+    font-size: 0.66rem;
+    font-weight: 720;
+    letter-spacing: 0.075em;
+    line-height: 1.35;
+    text-transform: uppercase;
 }
 
 .kpi-value {
-    font-size: 1.48rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
     color: var(--text);
-    line-height: 1.15;
+    font-size: clamp(1.28rem, 1.75vw, 1.65rem);
+    font-weight: 760;
+    letter-spacing: -0.045em;
+    line-height: 1.12;
+    font-variant-numeric: tabular-nums;
 }
 
 .kpi-value.pos { color: var(--pos); }
@@ -116,98 +249,128 @@ section[data-testid="stSidebar"] .block-container {
 .kpi-value.night { color: var(--night); }
 
 .kpi-delta {
-    font-size: 0.76rem;
-    font-weight: 500;
-    margin-top: 0.3rem;
+    margin-top: 0.38rem;
     color: var(--text-muted);
+    font-size: 0.74rem;
+    font-weight: 520;
+    line-height: 1.35;
 }
 
 .kpi-delta.pos { color: var(--pos); }
 .kpi-delta.neg { color: var(--neg); }
 
-/* Callout / insight banners */
+/* Insight panels, charts, and data tables */
 .insight-banner {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    margin: 0.7rem 0 1.05rem;
+    padding: 0.9rem 1.05rem;
+    border: 1px solid #D9E5F4;
     border-left: 4px solid var(--night);
-    border-radius: 8px;
-    padding: 0.85rem 1.05rem;
-    margin: 0.7rem 0 1.05rem 0;
-    font-size: 0.86rem;
-    line-height: 1.48;
+    border-radius: 0.8rem;
+    background: linear-gradient(100deg, #F7FAFF, #FFFFFF 72%);
     color: var(--text);
+    font-size: 0.86rem;
+    line-height: 1.58;
+    animation: surface-enter 460ms 70ms var(--ease-out) both;
 }
 
 .insight-banner.warn {
+    border-color: #F1DEB7;
     border-left-color: var(--warn);
     background: var(--warn-soft);
 }
 
 .insight-banner.pos {
+    border-color: #CDEADF;
     border-left-color: var(--pos);
     background: var(--pos-soft);
 }
 
 .insight-banner.neg {
+    border-color: #F5D2CE;
     border-left-color: var(--neg);
     background: var(--neg-soft);
 }
 
-/* Chart card wrapper label */
 .section-heading {
-    font-size: 0.96rem;
-    font-weight: 600;
+    margin: 0.8rem 0 0.28rem;
     color: var(--text);
-    margin: 0.4rem 0 0.25rem 0;
-    letter-spacing: -0.01em;
+    font-size: 0.97rem;
+    font-weight: 690;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
 }
 
 .section-caption {
+    margin: 0 0 0.62rem;
+    color: var(--text-subtle);
     font-size: 0.78rem;
-    color: var(--text-subtle);
-    margin-bottom: 0.55rem;
+    line-height: 1.45;
 }
 
-/* Brand block in sidebar */
-.brand-box {
-    padding: 0.25rem 0 0.85rem 0;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 0.85rem;
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 0.95rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    animation: surface-enter 480ms 35ms var(--ease-out) both;
 }
 
-.brand-name {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--night);
-    letter-spacing: -0.02em;
-    margin: 0;
+div[data-testid="stPlotlyChart"] {
+    padding: 0.35rem 0.4rem 0.15rem;
 }
 
-.brand-tag {
-    font-size: 0.74rem;
-    color: var(--text-subtle);
-    margin: 0.1rem 0 0 0;
+div[data-testid="stDataFrame"] {
+    padding: 0.25rem;
 }
 
-/* Status badge */
-.badge {
-    display: inline-block;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 600;
+/* Interactive controls and keyboard focus */
+button,
+[role="button"],
+[data-baseweb="select"] > div {
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
-.badge.pass { background: var(--pos-soft); color: var(--pos); }
-.badge.fail { background: var(--neg-soft); color: var(--neg); }
-.badge.info { background: var(--night-soft); color: var(--night); }
 
-/* Clean up Streamlit footer & header noise */
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+[data-baseweb="select"]:focus-within {
+    outline: 3px solid rgba(29, 78, 216, 0.28);
+    outline-offset: 2px;
+}
+
+/* Keep Streamlit chrome quiet while retaining its controls. */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
 header[data-testid="stHeader"] { background: transparent; }
 
-/* Responsive tweak */
+@keyframes surface-enter {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 900px) {
-    .kpi-value { font-size: 1.25rem; }
-    .page-title { font-size: 1.3rem; }
+    .main .block-container { padding: 1.2rem 1.1rem 2.25rem; }
+    .page-header { align-items: flex-start; }
+    .filter-pill { border-radius: 0.75rem; }
+    .kpi-card { min-height: 6.6rem; padding: 0.9rem; }
+}
+
+@media (max-width: 560px) {
+    .main .block-container { padding: 1rem 0.75rem 1.75rem; }
+    .page-header { gap: 0.75rem; margin-bottom: 0.9rem; }
+    .page-subtitle { font-size: 0.84rem; }
+    .filter-pill { font-size: 0.68rem; }
+    .kpi-card { min-height: 5.9rem; }
+    div[data-testid="stPlotlyChart"] { padding: 0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
