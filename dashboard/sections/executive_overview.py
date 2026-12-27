@@ -59,18 +59,16 @@ def render(f: FilterState) -> None:
         FROM u;
     """).iloc[0]
 
-    # Top KPI strip (row 1: 5 cards, row 2: 4 cards)
-    c1, c2, c3, c4, c5 = st.columns(5)
+    # Keep the executive KPI grid at four cards per row for readable values.
+    c1, c2, c3, c4 = st.columns(4)
     with c1:
         kpi_card("Delivered Orders", f"{int(kpi_df['orders']):,}", "Cleaned non-test")
     with c2:
-        kpi_card("Gross GMV", fmt_inr(kpi_df["gmv"], compact=True), f"AOV {fmt_inr(kpi_df['aov'])}")
+        kpi_card("Net GMV", fmt_inr(kpi_df["net_gmv"], compact=True), f"Gross {fmt_inr(kpi_df['gmv'], compact=True)} · AOV {fmt_inr(kpi_df['aov'])}")
     with c3:
-        kpi_card("Net GMV", fmt_inr(kpi_df["net_gmv"], compact=True), f"Refund rate {kpi_df['refund_rate_pct']:.2f}%")
-    with c4:
         tone = "pos" if kpi_df["cm_total"] >= 0 else "neg"
         kpi_card("Contribution Margin", fmt_inr(kpi_df["cm_total"], compact=True), f"{fmt_inr(kpi_df['cm_per_order'])}/order", value_tone=tone, delta_tone=tone)
-    with c5:
+    with c4:
         kpi_card("Night Order Share", f"{kpi_df['night_share_pct']:.2f}%", "00:00–03:59 IST", value_tone="night")
 
     st.markdown("<div style='height:0.65rem'></div>", unsafe_allow_html=True)

@@ -357,6 +357,20 @@ header[data-testid="stHeader"] { background: transparent; }
     .kpi-card { min-height: 6.6rem; padding: 0.9rem; }
 }
 
+@media (max-width: 1000px) {
+    .main [data-testid="stHorizontalBlock"]:has(.kpi-card) {
+        flex-wrap: wrap !important;
+        gap: 0.75rem !important;
+    }
+
+    .main [data-testid="stHorizontalBlock"]:has(.kpi-card) > [data-testid="stColumn"] {
+        flex: 1 1 calc(50% - 0.75rem) !important;
+        width: calc(50% - 0.75rem) !important;
+        min-width: calc(50% - 0.75rem) !important;
+        max-width: calc(50% - 0.75rem) !important;
+    }
+}
+
 @media (max-width: 560px) {
     .main .block-container { padding: 1rem 0.75rem 1.75rem; }
     .page-header { gap: 0.75rem; margin-bottom: 0.9rem; }
