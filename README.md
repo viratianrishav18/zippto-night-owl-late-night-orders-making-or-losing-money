@@ -95,7 +95,17 @@ streamlit run dashboard/app.py
 - **Executed Notebooks:** [notebooks/](notebooks/) (`exploratory_analysis`, `data_quality`, `unit_economics`, `experiment_analysis`)
 - **Interactive Dashboard:** `streamlit run dashboard/app.py` (7 pages)
 
+## Deploy the Dashboard
+
+The dashboard can be hosted on Streamlit Community Cloud and connected to this GitHub repository. Its entrypoint is `dashboard/app.py`; the deploy-specific dependencies are in `dashboard/requirements.txt`.
+
+1. Open [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
+2. Choose **Create app** → **Yup, I have an app**.
+3. Set repository to `viratianrishav18/zippto-night-owl-late-night-orders-making-or-losing-money`, branch to `main`, and main file path to `dashboard/app.py`.
+4. In **Advanced settings**, select Python 3.12, then deploy.
+
+The repository includes the DuckDB file and three small Parquet files required by the dashboard. Raw CSVs and other generated data remain excluded from Git. Since the repository is public, dashboard data files in it are public too.
+
 ## Notes on Submission
 
-- Raw dataset archives and generated Parquet/DuckDB binaries are excluded from Git via `.gitignore`.
-- Public GitHub push and live Streamlit Community Cloud deployment require user authorization and credentials.
+- Raw dataset archives and intermediate generated data are excluded from Git via `.gitignore`; the four dashboard runtime files are included so the hosted app can start.

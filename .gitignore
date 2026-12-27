@@ -29,6 +29,12 @@ data/processed/*.duckdb
 data/processed/*.duckdb.wal
 data/processed/*.parquet
 
+# Runtime assets required by the deployed Streamlit dashboard
+!data/processed/zippto.duckdb
+!data/processed/night_cohorts.parquet
+!data/processed/night_demand_forecast.parquet
+!data/processed/store_night_economics.parquet
+
 # OS & Editor
 .DS_Store
 Thumbs.db
