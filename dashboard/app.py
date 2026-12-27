@@ -24,7 +24,7 @@ from dashboard.sections import (
 )
 
 st.set_page_config(
-    page_title="Zippto Night Owl Analytics",
+    page_title="Zippto Night Owl Studio",
     page_icon="🌙",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -35,13 +35,13 @@ css_path = Path(__file__).parent / "styles" / "theme.css"
 st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 
 PAGES = {
-    "Executive Overview": executive_overview.render,
-    "Night vs Day Analysis": night_vs_day.render,
-    "Unit Economics": unit_economics.render,
-    "Experiment Analysis": experiment_analysis.render,
-    "Customer Behavior": customer_behavior.render,
-    "Data Quality": data_quality.render,
-    "Forecasting & Ask Data": forecasting_ask.render,
+    "📊 Executive Brief": executive_overview.render,
+    "🌗 Night vs Day": night_vs_day.render,
+    "💠 Unit Economics": unit_economics.render,
+    "🧪 Experiment Lab": experiment_analysis.render,
+    "👥 Customer Lens": customer_behavior.render,
+    "🛡️ Data Quality": data_quality.render,
+    "🔭 Forecast & Ask": forecasting_ask.render,
 }
 
 
@@ -56,21 +56,37 @@ def render_sidebar() -> tuple[str, FilterState]:
 
     with st.sidebar:
         st.markdown(
-            '<div class="brand-box"><div class="brand-mark">🌙</div><div>'
-            '<p class="brand-name">Zippto · Night Owl</p>'
-            '<p class="brand-tag">Delivery Experiment & Unit Economics</p></div></div>',
+            '<div class="brand-box"><div class="brand-mark" aria-hidden="true">'
+            '<span class="brand-orbit"></span><span class="brand-moon">◐</span></div><div>'
+            '<p class="brand-name">Zippto <span>Night Owl Studio</span></p>'
+            '<p class="brand-tag">Delivery intelligence · 4 cities</p></div></div>',
             unsafe_allow_html=True,
         )
 
-        page_name = st.radio("Navigation", list(PAGES.keys()), label_visibility="collapsed")
+        st.markdown('<div class="sidebar-kicker">Workspace</div>', unsafe_allow_html=True)
+        page_name = st.radio("Navigation", list(PAGES.keys()), label_visibility="collapsed", key="workspace_navigation")
 
         st.markdown("---")
-        st.caption("GLOBAL FILTERS")
+        st.markdown(
+            '<div class="filter-panel-heading"><span>Global filters</span><span class="live-indicator">LIVE</span></div>',
+            unsafe_allow_html=True,
+        )
+
+        if st.button("↺  Reset filters", key="reset_global_filters", type="secondary", width="stretch"):
+            st.session_state["time_window_filter"] = "Post-Launch (W9–W16)"
+            st.session_state["city_filter"] = opts["cities"]
+            st.session_state["hour_filter"] = opts["hour_bands"]
+            st.session_state["period_filter"] = "All"
+            st.session_state["experiment_filter"] = "All"
+            st.session_state["custom_date_range"] = (datetime.date(2026, 9, 28), max_d)
+            st.session_state["week_range"] = (1, 16)
+            st.rerun()
 
         preset = st.selectbox(
             "Time Window",
             ["Post-Launch (W9–W16)", "Full 16 Weeks (W1–W16)", "Pre-Launch (W1–W8)", "Custom"],
             index=0,
+            key="time_window_filter",
         )
         if preset == "Post-Launch (W9–W16)":
             default_dates = (datetime.date(2026, 9, 28), max_d)
@@ -83,23 +99,36 @@ def render_sidebar() -> tuple[str, FilterState]:
             default_weeks = (1, 16)
 
         if preset == "Custom":
-            picked = st.date_input("Date Range", value=(datetime.date(2026, 9, 28), max_d), min_value=min_d, max_value=max_d)
+            picked = st.date_input(
+                "Date Range",
+                value=(datetime.date(2026, 9, 28), max_d),
+                min_value=min_d,
+                max_value=max_d,
+                key="custom_date_range",
+            )
             if isinstance(picked, (list, tuple)) and len(picked) == 2:
                 d_start, d_end = picked[0], picked[1]
             else:
                 d_start, d_end = min_d, max_d
-            w_min, w_max = st.slider("Week Range", 1, 16, (1, 16))
+            w_min, w_max = st.slider("Week Range", 1, 16, (1, 16), key="week_range")
         else:
             d_start, d_end = default_dates
             w_min, w_max = default_weeks
 
-        cities = st.multiselect("City", options=opts["cities"], default=opts["cities"])
-        hour_bands = st.multiselect("Hour Band (IST)", options=opts["hour_bands"], default=opts["hour_bands"])
-        period = st.selectbox("Period", ["All", "Night", "Day"], index=0)
-        exp_group = st.selectbox("Experiment Group", ["All", "free_delivery", "control"], index=0)
+        cities = st.multiselect("City", options=opts["cities"], default=opts["cities"], key="city_filter")
+        hour_bands = st.multiselect("Hour Band (IST)", options=opts["hour_bands"], default=opts["hour_bands"], key="hour_filter")
+        period = st.radio("Period", ["All", "Night", "Day"], index=0, horizontal=True, key="period_filter")
+        exp_choice = st.radio(
+            "Experiment group",
+            ["All", "Free delivery", "Control"],
+            index=0,
+            horizontal=True,
+            key="experiment_filter",
+        )
+        exp_group = {"Free delivery": "free_delivery", "Control": "control"}.get(exp_choice, "All")
 
         st.markdown("---")
-        st.caption("Cleaned `DELIVERED` orders · IST normalized · 896 store-nights costed")
+        st.caption("Clean delivered orders · IST normalized · 896 store-nights costed")
 
     state = FilterState(
         cities=tuple(cities),

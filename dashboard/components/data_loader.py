@@ -161,7 +161,7 @@ def page_header(title: str, subtitle: str, f: FilterState | None = None) -> None
             f'W{f.week_min}–W{f.week_max} · {f.period} · {f.exp_group}</span>'
         )
     st.markdown(
-        f'<div class="page-header"><div><p class="page-eyebrow"><span class="eyebrow-dot"></span>Zippto · Decision Intelligence</p>'
+        f'<div class="page-header"><div><p class="page-eyebrow"><span class="eyebrow-dot"></span>Zippto · Nightshift Control Room</p>'
         f'<h1 class="page-title">{title}</h1><p class="page-subtitle">{subtitle}</p></div>{pill}</div>',
         unsafe_allow_html=True,
     )

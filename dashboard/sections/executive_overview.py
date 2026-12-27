@@ -85,6 +85,36 @@ def render(f: FilterState) -> None:
     with d4:
         kpi_card("Refund Rate (GMV)", f"{kpi_df['refund_rate_pct']:.2f}%", "Linked -R refund rows")
 
+    snapshot = pd.DataFrame(
+        [
+            ("Delivered orders", int(kpi_df["orders"])),
+            ("Gross GMV (INR)", round(float(kpi_df["gmv"]), 2)),
+            ("Net GMV (INR)", round(float(kpi_df["net_gmv"]), 2)),
+            ("Contribution margin (INR)", round(float(kpi_df["cm_total"]), 2)),
+            ("Contribution margin / order (INR)", round(float(kpi_df["cm_per_order"]), 2)),
+            ("Night order share (%)", round(float(kpi_df["night_share_pct"]), 2)),
+            ("Night repeat rate (%)", round(float(rep_df["night_repeat_pct"]), 2)),
+            ("On-time delivery (%)", round(float(kpi_df["on_time_pct"]), 2)),
+            ("Refund rate (%)", round(float(kpi_df["refund_rate_pct"]), 2)),
+        ],
+        columns=["Metric", "Value"],
+    )
+    snapshot.insert(0, "Date range", f"{f.date_start} to {f.date_end}")
+    snapshot.insert(1, "Cities", ", ".join(f.cities) if f.cities else "None")
+    snapshot.insert(2, "Week range", f"W{f.week_min}–W{f.week_max}")
+    snapshot.insert(3, "Period", f.period)
+    snapshot.insert(4, "Experiment group", f.exp_group)
+    st.download_button(
+        "Export executive snapshot",
+        data=snapshot.to_csv(index=False).encode("utf-8-sig"),
+        file_name=f"zippto-executive-snapshot-{f.date_start}-to-{f.date_end}.csv",
+        mime="text/csv",
+        icon=":material/download:",
+        type="secondary",
+        width="content",
+        key="export_executive_snapshot",
+    )
+
     # Executive recommendation callout
     night_summary = query_df(f"""
         SELECT
